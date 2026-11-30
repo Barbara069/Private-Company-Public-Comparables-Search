@@ -27,7 +27,7 @@ The website lives in `website/`; canonical code and documentation live in `code/
 
 ## Actual private-company pilot
 
-[GrowthCurve Capital test report](code/GrowthCurve_Private_Company_Test.md) · [Read the web report](https://barbara069.github.io/Private-Company-Public-Comparables-Search/website/growthcurve-pilot.html). Eight portfolio companies were tested using only their own websites as target evidence. The pilot exposed subject-attribution and industry-routing failures; its candidate baskets are diagnostic outputs and are not approved recommendations. Production results were not overwritten.
+[GrowthCurve eight-company pipeline and methods](code/05_GrowthCurve_Private_Pipeline.md) · [Read the web report](https://barbara069.github.io/Private-Company-Public-Comparables-Search/website/growthcurve-pilot.html). The eight private companies now have website-only research profiles, 58 role-reviewed public candidates (5–10 each), sourced scoring details and SIC-or-UNKNOWN, and company-bound 2027–2031 indexed growth scenarios. The targets’ actual revenue, EBITDA, debt and past financials remain unknown. Conditional EBITDA/valuation sensitivities require explicit assumptions. Source attribution and arithmetic were checked; similarity and forecasting are not calibrated, backtested or an untouched holdout result. The 560-company production results were not overwritten.
 
 ## Growth and revenue prototype
 
