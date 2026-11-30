@@ -180,6 +180,12 @@ def prune_inherited_routes():
 def validate():
     n=0;targets=set()
     for path in D.rglob('*.gz'):
+        if path.name.endswith('.csv.gz'):
+            csv.field_size_limit(2**31-1)
+            with gzip.open(path,'rt',encoding='utf-8-sig',newline='') as handle:
+                for row in csv.DictReader(handle):require_allowed(row)
+            n+=1
+            continue
         data=load(path);require_allowed(data);n+=1
         if path.parent.name in ['research','general_refresh_20261112','quality_refresh_20261112']:
             for p in data.values():
