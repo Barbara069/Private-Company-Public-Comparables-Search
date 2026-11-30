@@ -148,6 +148,9 @@ def industry_specs(code):
     pat=CONFIG['PATTERNS']['Contract Duration'];tags={}
    old=next((x for x in CONFIG['IND_PAT']['Technology / SaaS'] if x[0]==FIELD_MAP.get(field['id'].split('-')[-1])),None)
    if old and not field['id'].endswith('-04'):_,pat,tags=old
+  if code=='73' and globals().get('REVIEWED_PUBLIC_BUSINESS_MODE'):
+   if field['id']=='I73-01':pat=r'software|payroll|recruit|staff|advertis|loyalty|marketing|claims|recovery|revenue cycle|patient|platform|data|construction|hospitality|technology';tags={}
+   elif field['id']=='I73-02':pat=r'provid|develop|operat|offer|licens|SaaS|cloud|platform|network|outsourc|franchis';tags={}
   if code=='73' and field.get('conditional_extension'):
    activation={'09':r'payroll|human capital|human resources|software|SaaS','10':r'net (?:revenue|dollar) retention','11':r'annual recurring revenue|\bARR\b','12':r'transaction processing|payment processing|data processing','13':r'(?:provid|offer|staffing|placement).{0,70}(?:staffing|recruitment|placement services)|staffing services','14':r'temporary staffing|temporary workers|staffing hours','15':r'permanent placement|placement fees','16':r'bill.rate|pay.rate|bill.pay spread','17':r'advertising (?:agency|services)|media buying|advertising retainer','18':r'janitorial|building maintenance|security guard|protective services','19':r'equipment rental|rental fleet'}
    pat=activation.get(field['id'].split('-')[-1],r'(?!)');tags={}
@@ -236,12 +239,20 @@ def compare(a,b,weight,vecs):
  return row
 
 def main():
- parser=argparse.ArgumentParser();parser.add_argument('--cache',default=str(ROOT.parent/'cache'));parser.add_argument('--pilot',action='store_true');parser.add_argument('--inputs',type=Path,help='Separate permitted-input bundle, e.g. real private-company pilot');parser.add_argument('--output-prefix',default='');args=parser.parse_args();cache=Path(args.cache);cache.mkdir(parents=True,exist_ok=True)
+ parser=argparse.ArgumentParser();parser.add_argument('--cache',default=str(ROOT.parent/'cache'));parser.add_argument('--pilot',action='store_true');parser.add_argument('--inputs',type=Path,help='Separate permitted-input bundle, e.g. real private-company pilot');parser.add_argument('--output-prefix',default='');parser.add_argument('--max-candidates',type=int,default=10);parser.add_argument('--reviewed-target-features',type=Path,help='Optional separately reviewed own-website facet assignments; exact evidence must exist in inputs');args=parser.parse_args();cache=Path(args.cache);cache.mkdir(parents=True,exist_ok=True)
  idx=load(D/'research_catalog.json.gz');input_path=args.inputs or D/'comparison_inputs.json.gz';inputs=load(input_path);require_allowed(inputs);input_hash=hash_obj(inputs)
+ reviewed=load(args.reviewed_target_features) if args.reviewed_target_features else {}
+ globals()['REVIEWED_PUBLIC_BUSINESS_MODE']=bool(reviewed)
  targets={};stats=collections.Counter();catalog={c['key']:c for c in idx['companies']}
  for tid,p in inputs.items():
   if args.pilot and tid not in ['IQ23557','IQ254957567']:continue
   qs=[x for q in p['website_quotes'] if (x:=clean_quote(q,True,p['target_name'],p['website']))];qs=list(passages(qs));fs=main_fields(qs);routing=route(fs);code=routing['primary_code'];ind=standard_fields(code,qs,True)
+  if tid in reviewed:
+   v=reviewed[tid];allowed={(q['url'],q['text']) for q in p['website_quotes'] if q.get('source_type')=='OFFICIAL_WEBSITE'}
+   for z in list(v['general'].values())+v['industry']:
+    for e in z.get('evidence',[]):
+     if (e.get('url'),e.get('text')) not in allowed:raise ValueError('Reviewed evidence missing from target website input: '+tid)
+   fs=v['general'];routing=v['routing'];code=routing['primary_code'];ind=v['industry'];qs=p['website_quotes']
   targets[tid]={'input':p,'quotes':qs,'main':fs,'routing':routing,'industry':ind,'own_key':idx['aliases'].get(tid)}
  stats['targets']=len(targets);print('Target-only bundles extracted',len(targets),flush=True)
  # Load only independently retained public descriptions for the global retrieval stage.
@@ -277,6 +288,11 @@ def main():
    if set(r['issuer_ids']) & selected_issuers:continue
    # Exclusion-only identity metadata is not fed into embeddings or facet weights.
    if t['own_key'] and set(r['rics'])&set(catalog[t['own_key']].get('rics',[])):continue
+   if tid in reviewed:
+    if not re.search(reviewed[tid]['candidate_business_filter'],r['text'][:1800],re.I):continue
+    if any(not re.search(pat,r['text'][:1000],re.I) for pat in reviewed[tid].get('candidate_required_terms',[])):continue
+    if any('^' in ric for ric in r['rics']):continue
+    if tid=='GC_BRIGHTWAYINSURANCE' and re.search(r'^.{0,160}(?:insurance carrier|underwrit|insurance holding|insurance company)',r['text'],re.I) and not re.search(r'^.{0,160}(?:agency|broker|distribution)',r['text'],re.I):continue
    if t['routing']['primary_code']=='58' and not (re.search(r'restaurant|dining',r['text'],re.I) and re.search(r'operat|franchis|restaurant chain',r['text'],re.I)):continue
    if t['routing']['primary_code']=='73' and re.search(r'payroll|human capital|workforce|human resources',ttexts[i],re.I):
     if not re.search(r'(?:payroll|human capital|human resources|workforce management).{0,100}(?:software|platform|solutions|services)|(?:software|platform|solutions).{0,100}(?:payroll|human capital|human resources|workforce management)',r['text'],re.I):continue
@@ -290,7 +306,11 @@ def main():
  for group,keys in wanted.items():
   for key,p in load(D/(group+'.json.gz')).items():
    if key not in keys:continue
-   qs=public_quotes(p);pub[key]={'main':main_fields(qs),'industry':{code:{x['standard_id']:x for x in standard_fields(code,qs)} for code in needed_codes[key] if code},'quotes':qs}
+   qs=public_quotes(p)
+   if reviewed:
+    description,description_source=overview(p)
+    qs=list(passages([{**description_source,'text':description}])) if description and description_source else []
+   pub[key]={'main':main_fields(qs),'industry':{code:{x['standard_id']:x for x in standard_fields(code,qs)} for code in needed_codes[key] if code},'quotes':qs}
  print('Selected public profiles re-extracted',len(pub),flush=True)
  unique=set()
  for t in targets.values():
@@ -319,19 +339,22 @@ def main():
    observed=[x for x in rows if x['score'] is not None and x['weight']>0];coverage=sum(x['weight'] for x in observed);support=sum(x['contribution'] for x in observed);similarity=100*support/coverage if coverage else None
    # Minimum explicit offering evidence prevents generic industry boilerplate from ranking alone.
    offering=[x for x in rows if x['score'] is not None and (x['facet'] in ['Primary Products','Primary Services'] or x.get('standard_id') in ['I58-01','I58-07','I73-01','I73-09'])]
-   if not offering or max(x['score'] for x in offering)<25:continue
+   if not offering:continue
+   if not reviewed and max(x['score'] for x in offering)<25:continue
    if coverage<15:continue
    for x in rows:x['normalized_contribution']=round((x['contribution'] or 0)*100/coverage,4) if coverage and x['score'] is not None else None
    rs.append({'Target ID':tid,'Target Name':t['input']['target_name'],'Candidate RIC':r['rics'][0],'Candidate RIC Aliases':r['rics'],'Candidate Name':r['name'],'Canonical Company ID':r['key'],'Candidate Issuer ID':','.join(r['issuer_ids']),'Candidate Description':r['text'],'Candidate Source':r['source'].get('source_type','UNKNOWN'),'Candidate Source URL':r['source']['url'],'Candidate Record Locator':r['source'].get('record_locator',''),'Candidate Source Date':r['source'].get('document_date','UNKNOWN'),'Ranking Score':round(similarity*(.5+.5*min(1,coverage/60)),2),'Similarity Percent':round(similarity,2),'Evidence Coverage Percent':round(coverage,2),'Evidence Supported Points':round(support,2),'Missing Information Interval':[round(support,2),round(support+100-coverage,2)],'Main Component':{'available_weight':round(sum(x['weight'] for x in observed if x['block']=='MAIN'),2)},'Industry Component':{'available_weight':round(sum(x['weight'] for x in observed if x['block']=='INDUSTRY'),2)},'Target Industry Module':INDUSTRY[code]['title'] if code else 'UNKNOWN','Target Industry Code Hypothesis':code,'Industry Inference':t['routing']['basis'],'Additional Activity Hypotheses':t['routing']['additional_activity_hypotheses'],'Facet Details':rows,'Retrieval Index':round(retrieval,6),'Status':'PERMITTED_SOURCE_PROVISIONAL_AUTOMATED_REVIEW_REQUIRED','Method Version':VERSION,'Final Ranking Eligible':False,'Segment Mix Status':'Website-only activity routing; no hidden segment shares and no invented equal segment weights. Primary activity comparison; full multi-segment aggregate is not claimed.','Listing Status':r['listing_status'],'Universe Listing Snapshot':'2026-10-28 retained reference; not independently refreshed','Target Input Hash':hash_obj(t['input']),'Source Policy':'PERMITTED_SOURCES_ONLY','Main Weight Percent':60,'Industry Weight Percent':40,'Financial Inputs Used For Retrieval':False})
   rs.sort(key=lambda x:(-x['Ranking Score'],-x['Similarity Percent'],-x['Evidence Coverage Percent'],-x['Evidence Supported Points'],x['Candidate Name']))
   pool_audit[tid]=[{k:r[k] for k in ['Candidate RIC','Candidate Name','Ranking Score','Similarity Percent','Evidence Coverage Percent']} for r in rs]
-  rs=rs[:10]
+  rs=rs[:args.max_candidates]
   for rank,r in enumerate(rs,1):r['Candidate Order']=rank;r['Rank']=rank
   output[tid]=rs;summaries.append({'target_id':tid,'target_name':t['input']['target_name'],'candidate_count':len(rs),'status':'PROVISIONAL_SCORED_CANDIDATES' if rs else 'ABSTAIN_INSUFFICIENT_ALLOWED_EVIDENCE','website_passages_admitted':len(t['quotes']),'industry_code_hypothesis':code,'general_fields_with_evidence':sum(bool(f['text']) for f in t['main'].values()),'industry_fields_with_evidence':sum(bool(f['text']) for f in ind)})
  prefix='pilot_' if args.pilot else args.output_prefix;save(cache/(prefix+'matches.json.gz'),output);save(cache/(prefix+'target_matching_facets.json.gz'),{k:{'general':v['main'],'industry':v['industry'],'routing':v['routing']} for k,v in targets.items()})
  save(cache/(prefix+'pool_diagnostics.json.gz'),pool_audit)
  stats['targets_with_scores']=sum(bool(v) for v in output.values());stats['scored_candidates']=sum(map(len,output.values()));stats['targets_abstaining']=len(targets)-stats['targets_with_scores'];stats['public_profiles_reextracted']=len(pub);stats['unique_permitted_facet_texts_embedded']=len(strings)
  manifest={'version':VERSION,'as_of':'2026-11-15','target_input_hash':input_hash,'input_files':[input_path.name if args.inputs else 'website/data/comparison_inputs.json.gz','website/data/research_catalog.json.gz','website/data/research/profiles_*.json.gz'],'stats':dict(stats),'targets':summaries,'method':'New pretrained passage embeddings + independently authored explicit categories; no old scores, vectors, SIC joins or candidates reused.','calibration':'UNVALIDATED_RESEARCH_INDEX_NOT_PROBABILITY','ranking_score':'S × (0.5 + 0.5 × min(1, C/60)); provisional evidence-reliability adjustment, not a business difference or calibrated probability','general_share':60,'industry_share':40,'multi_segment_status':'PRIMARY_ACTIVITY_ONLY; ADDITIONAL_ACTIVITIES_AND_UNKNOWN_MIX_DISCLOSED','target_sic_policy':'WEBSITE_INFERRED_HYPOTHESIS_NOT_HIDDEN_VENDOR_SIC'}
+ if reviewed:
+  manifest.update(as_of='2026-11-29',reviewed_target_features_hash=hash_obj(reviewed),reviewed_target_feature_file=args.reviewed_target_features.name,public_qualitative_evidence_policy='PRIMARY_BUSINESS_DESCRIPTION_ONLY; other retained paragraphs not admitted by this review mode',review_mode='DEVELOPMENT_SET_NOT_UNTOUCHED_HOLDOUT; offering evidence required without an uncalibrated 25-point exclusion threshold; coverage minimum15')
  (cache/(prefix+'rebuild_manifest.json')).write_text(json.dumps(manifest,indent=2));print(json.dumps(dict(stats)),flush=True)
  for tid in ['IQ23557','IQ254957567']:
   if tid in output:print(tid,[(r['Candidate RIC'],r['Candidate Name'],r['Similarity Percent'],r['Evidence Coverage Percent']) for r in output[tid]],flush=True)

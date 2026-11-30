@@ -1,0 +1,21 @@
+{
+  "Temenos AG": {
+    "source_url": "https://www.temenos.com/wp-content/uploads/2026/02/temenos-announces-q4-25-results-pr-22tw4tk10.pdf",
+    "source_date": "2026-02-24",
+    "source": "OFFICIAL_PEER_IR_PDF_WEB_READER",
+    "currency": "USD",
+    "record_locator": "Appendix II, PDF page 6; IFRS income statement; Twelve months ended 31 December; thousands USD",
+    "raw_text": "TEMENOS AG. All amounts are expressed in thousands of US dollars except earnings per share. Twelve months to 31 December 2025; Twelve months to 31 December 2024. Total revenues 1,090,830 1,044,105.",
+    "observations": [
+      {
+        "period_end": "2024-12-31",
+        "value": 1044105000
+      },
+      {
+        "period_end": "2025-12-31",
+        "value": 1090830000
+      }
+    ],
+    "scope_note": "Reported IFRS consolidated revenue, including Multifonds before its 2025 disposal. Not proforma/non-IFRS. ARR and SaaS guidance are not total-revenue guidance. Primary PDF table retrieved by web reader; direct PDF request returned403."
+  }
+}

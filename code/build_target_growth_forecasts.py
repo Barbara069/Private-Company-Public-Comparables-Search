@@ -86,7 +86,7 @@ def build_target(target,selected,series,guidance,growth_profiles,own_key):
   model=peer_paths(series.get(key,[]),guidance.get(key))
   if not model:excluded.append({'name':name,'reason':'NO_USABLE_CONSOLIDATED_ANNUAL_REVENUE_SERIES'});continue
   public_signals=[s for s in growth_profiles.get(key,{}).get('signals',[]) if s['category'] in ['reported_growth','guidance','expansion','pricing','capacity']][:5]
-  growth_quality=.5 if any(re.search(r'acquisition|acquired|merger|dispos',s['text'],re.I) for s in public_signals) else 1.
+  growth_quality=.5 if any(re.search(r'acquisition|acquired|merger|dispos|sale of (?:a |the )?(?:business|subsidiary|Multifonds)',s['text'],re.I) for s in public_signals) else 1.
   peers.append({'key':key,'name':name,'ric':p['Candidate RIC'],'rank':p.get('Rank',p.get('Candidate Order')),'ranking_score':p['Ranking Score'],'similarity_percent':p['Similarity Percent'],'raw_weight':weight,'growth_quality_factor':growth_quality,'quality_note':'M&A/disposal exposure in peer growth passages: weight halved; reported growth is not organic' if growth_quality<1 else 'No M&A/disposal detected in selected growth passages; not a full organic-growth audit','model':model,'growth_signals':public_signals,'selection_status':'EXISTING_PROVISIONAL_COMPS_NOT_FINAL_REVIEWED'})
  covered=sum(p['raw_weight'] for p in peers)/total if total else 0
  base.update(excluded_peers=excluded,selected_peer_count=len(selected),financial_peer_count=len(peers),weighted_peer_data_coverage=covered)
