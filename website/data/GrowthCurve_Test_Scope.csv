@@ -1,0 +1,17 @@
+Target ID,Company,Type,Parent platform,Own website,Downloaded passages,Membership evidence only,Target evidence policy
+GC_TAILORMED,TailorMed,ACTUAL_PRIVATE_PORTFOLIO_COMPANY,,https://www.tailormed.com/,182,https://www.growthcurvecapital.com/portfolio,Official own-domain website only; parent text not substituted
+GC_PLANHUB,PlanHub,ACTUAL_PRIVATE_PORTFOLIO_COMPANY,,https://planhub.com/,447,https://www.growthcurvecapital.com/portfolio,Official own-domain website only; parent text not substituted
+GC_PUREFACTS,PureFacts,ACTUAL_PRIVATE_PORTFOLIO_COMPANY,,https://purefacts.com/,185,https://www.growthcurvecapital.com/portfolio,Official own-domain website only; parent text not substituted
+GC_DUETTO,Duetto,ACTUAL_PRIVATE_PORTFOLIO_COMPANY,,https://www.duettocloud.com/,117,https://www.growthcurvecapital.com/portfolio,Official own-domain website only; parent text not substituted
+GC_NETCHEX,Netchex,ACTUAL_PRIVATE_PORTFOLIO_COMPANY,,https://netchex.com/,331,https://www.growthcurvecapital.com/portfolio,Official own-domain website only; parent text not substituted
+GC_REVECORE,Revecore,ACTUAL_PRIVATE_PORTFOLIO_COMPANY,,https://revecore.com/,230,https://www.growthcurvecapital.com/portfolio,Official own-domain website only; parent text not substituted
+GC_BRIGHTWAYINSURANCE,Brightway Insurance,ACTUAL_PRIVATE_PORTFOLIO_COMPANY,,https://www.brightway.com/,136,https://www.growthcurvecapital.com/portfolio,Official own-domain website only; parent text not substituted
+GC_MISTPLAY,Mistplay,ACTUAL_PRIVATE_PORTFOLIO_COMPANY,,https://www.mistplay.com/,152,https://www.growthcurvecapital.com/portfolio,Official own-domain website only; parent text not substituted
+GC_HOTSTATS,HotStats,ACQUIRED_BUSINESS_TEST_CASE,Duetto,https://www.hotstats.com/,15,https://www.growthcurvecapital.com/news,Official own-domain website only; parent text not substituted
+GC_FLYRHOSPITALITY,FLYR Hospitality,ACQUIRED_BUSINESS_TEST_CASE,Duetto,https://www.flyrhospitality.com/,37,https://www.growthcurvecapital.com/news,Official own-domain website only; parent text not substituted
+GC_GLOBALGREEN,GlobalGreen Insurance,ACQUIRED_BUSINESS_TEST_CASE,Brightway Insurance,https://www.ggiausa.com/,0,https://www.growthcurvecapital.com/news,Official own-domain website only; parent text not substituted
+GC_MYCHIPS,MyChips,ACQUIRED_BUSINESS_TEST_CASE,Mistplay,https://mychips.io/,0,https://www.growthcurvecapital.com/news,Official own-domain website only; parent text not substituted
+GC_KEMBERTON,Kemberton,ACQUIRED_BUSINESS_TEST_CASE,Revecore,https://www.kemberton.net/,0,https://www.growthcurvecapital.com/news,Official own-domain website only; parent text not substituted
+GC_CURA,Cura Revenue Cycle Management,ACQUIRED_BUSINESS_TEST_CASE,Revecore,,0,https://www.growthcurvecapital.com/news,Official own-domain website only; parent text not substituted
+GC_MICERATE,MiceRate / OpenSpace,ACQUIRED_BUSINESS_TEST_CASE,Duetto,,0,https://www.growthcurvecapital.com/news,Official own-domain website only; parent text not substituted
+GC_CONNECTEDREWARDS,Connected Rewards (acquired business),ACQUIRED_BUSINESS_TEST_CASE,Mistplay,,0,https://www.growthcurvecapital.com/news,Official own-domain website only; parent text not substituted

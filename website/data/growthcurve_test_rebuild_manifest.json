@@ -1,0 +1,189 @@
+{
+  "version": "permitted-evidence-v3.2-2026-11-15",
+  "as_of": "2026-11-15",
+  "target_input_hash": "de36468ca7cfea7e5d6c53c66b403bf1400aeba587ab99ffdcaf64434f7c89af",
+  "input_files": [
+    "extended_test_inputs.json.gz",
+    "website/data/research_catalog.json.gz",
+    "website/data/research/profiles_*.json.gz"
+  ],
+  "stats": {
+    "targets": 16,
+    "retrieval_universe": 37205,
+    "retrieved_pairs": 600,
+    "targets_with_scores": 7,
+    "scored_candidates": 60,
+    "targets_abstaining": 9,
+    "public_profiles_reextracted": 500,
+    "unique_permitted_facet_texts_embedded": 3612
+  },
+  "targets": [
+    {
+      "target_id": "GC_TAILORMED",
+      "target_name": "TailorMed",
+      "candidate_count": 10,
+      "status": "PROVISIONAL_SCORED_CANDIDATES",
+      "website_passages_admitted": 171,
+      "industry_code_hypothesis": null,
+      "general_fields_with_evidence": 5,
+      "industry_fields_with_evidence": 0
+    },
+    {
+      "target_id": "GC_PLANHUB",
+      "target_name": "PlanHub",
+      "candidate_count": 9,
+      "status": "PROVISIONAL_SCORED_CANDIDATES",
+      "website_passages_admitted": 196,
+      "industry_code_hypothesis": null,
+      "general_fields_with_evidence": 6,
+      "industry_fields_with_evidence": 0
+    },
+    {
+      "target_id": "GC_PUREFACTS",
+      "target_name": "PureFacts",
+      "candidate_count": 0,
+      "status": "ABSTAIN_INSUFFICIENT_ALLOWED_EVIDENCE",
+      "website_passages_admitted": 187,
+      "industry_code_hypothesis": "62",
+      "general_fields_with_evidence": 5,
+      "industry_fields_with_evidence": 3
+    },
+    {
+      "target_id": "GC_DUETTO",
+      "target_name": "Duetto",
+      "candidate_count": 4,
+      "status": "PROVISIONAL_SCORED_CANDIDATES",
+      "website_passages_admitted": 75,
+      "industry_code_hypothesis": "80",
+      "general_fields_with_evidence": 6,
+      "industry_fields_with_evidence": 5
+    },
+    {
+      "target_id": "GC_NETCHEX",
+      "target_name": "Netchex",
+      "candidate_count": 10,
+      "status": "PROVISIONAL_SCORED_CANDIDATES",
+      "website_passages_admitted": 256,
+      "industry_code_hypothesis": "63",
+      "general_fields_with_evidence": 6,
+      "industry_fields_with_evidence": 6
+    },
+    {
+      "target_id": "GC_REVECORE",
+      "target_name": "Revecore",
+      "candidate_count": 10,
+      "status": "PROVISIONAL_SCORED_CANDIDATES",
+      "website_passages_admitted": 217,
+      "industry_code_hypothesis": "63",
+      "general_fields_with_evidence": 5,
+      "industry_fields_with_evidence": 6
+    },
+    {
+      "target_id": "GC_BRIGHTWAYINSURANCE",
+      "target_name": "Brightway Insurance",
+      "candidate_count": 10,
+      "status": "PROVISIONAL_SCORED_CANDIDATES",
+      "website_passages_admitted": 101,
+      "industry_code_hypothesis": "63",
+      "general_fields_with_evidence": 7,
+      "industry_fields_with_evidence": 5
+    },
+    {
+      "target_id": "GC_MISTPLAY",
+      "target_name": "Mistplay",
+      "candidate_count": 7,
+      "status": "PROVISIONAL_SCORED_CANDIDATES",
+      "website_passages_admitted": 131,
+      "industry_code_hypothesis": null,
+      "general_fields_with_evidence": 6,
+      "industry_fields_with_evidence": 0
+    },
+    {
+      "target_id": "GC_HOTSTATS",
+      "target_name": "HotStats",
+      "candidate_count": 0,
+      "status": "ABSTAIN_INSUFFICIENT_ALLOWED_EVIDENCE",
+      "website_passages_admitted": 15,
+      "industry_code_hypothesis": null,
+      "general_fields_with_evidence": 4,
+      "industry_fields_with_evidence": 0
+    },
+    {
+      "target_id": "GC_FLYRHOSPITALITY",
+      "target_name": "FLYR Hospitality",
+      "candidate_count": 0,
+      "status": "ABSTAIN_INSUFFICIENT_ALLOWED_EVIDENCE",
+      "website_passages_admitted": 37,
+      "industry_code_hypothesis": null,
+      "general_fields_with_evidence": 1,
+      "industry_fields_with_evidence": 0
+    },
+    {
+      "target_id": "GC_GLOBALGREEN",
+      "target_name": "GlobalGreen Insurance",
+      "candidate_count": 0,
+      "status": "ABSTAIN_INSUFFICIENT_ALLOWED_EVIDENCE",
+      "website_passages_admitted": 0,
+      "industry_code_hypothesis": null,
+      "general_fields_with_evidence": 0,
+      "industry_fields_with_evidence": 0
+    },
+    {
+      "target_id": "GC_MYCHIPS",
+      "target_name": "MyChips",
+      "candidate_count": 0,
+      "status": "ABSTAIN_INSUFFICIENT_ALLOWED_EVIDENCE",
+      "website_passages_admitted": 0,
+      "industry_code_hypothesis": null,
+      "general_fields_with_evidence": 0,
+      "industry_fields_with_evidence": 0
+    },
+    {
+      "target_id": "GC_KEMBERTON",
+      "target_name": "Kemberton",
+      "candidate_count": 0,
+      "status": "ABSTAIN_INSUFFICIENT_ALLOWED_EVIDENCE",
+      "website_passages_admitted": 0,
+      "industry_code_hypothesis": null,
+      "general_fields_with_evidence": 0,
+      "industry_fields_with_evidence": 0
+    },
+    {
+      "target_id": "GC_CURA",
+      "target_name": "Cura Revenue Cycle Management",
+      "candidate_count": 0,
+      "status": "ABSTAIN_INSUFFICIENT_ALLOWED_EVIDENCE",
+      "website_passages_admitted": 0,
+      "industry_code_hypothesis": null,
+      "general_fields_with_evidence": 0,
+      "industry_fields_with_evidence": 0
+    },
+    {
+      "target_id": "GC_MICERATE",
+      "target_name": "MiceRate / OpenSpace",
+      "candidate_count": 0,
+      "status": "ABSTAIN_INSUFFICIENT_ALLOWED_EVIDENCE",
+      "website_passages_admitted": 0,
+      "industry_code_hypothesis": null,
+      "general_fields_with_evidence": 0,
+      "industry_fields_with_evidence": 0
+    },
+    {
+      "target_id": "GC_CONNECTEDREWARDS",
+      "target_name": "Connected Rewards (acquired business)",
+      "candidate_count": 0,
+      "status": "ABSTAIN_INSUFFICIENT_ALLOWED_EVIDENCE",
+      "website_passages_admitted": 0,
+      "industry_code_hypothesis": null,
+      "general_fields_with_evidence": 0,
+      "industry_fields_with_evidence": 0
+    }
+  ],
+  "method": "New pretrained passage embeddings + independently authored explicit categories; no old scores, vectors, SIC joins or candidates reused.",
+  "calibration": "UNVALIDATED_RESEARCH_INDEX_NOT_PROBABILITY",
+  "ranking_score": "S \u00d7 (0.5 + 0.5 \u00d7 min(1, C/60)); provisional evidence-reliability adjustment, not a business difference or calibrated probability",
+  "general_share": 60,
+  "industry_share": 40,
+  "multi_segment_status": "PRIMARY_ACTIVITY_ONLY; ADDITIONAL_ACTIVITIES_AND_UNKNOWN_MIX_DISCLOSED",
+  "target_sic_policy": "WEBSITE_INFERRED_HYPOTHESIS_NOT_HIDDEN_VENDOR_SIC"
+}
