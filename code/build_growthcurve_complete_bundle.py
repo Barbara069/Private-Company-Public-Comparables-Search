@@ -98,8 +98,10 @@ for tid,v in I.items():
  if tid=='GC_BRIGHTWAYINSURANCE':
   next(z for z in p['main_facets'] if z['name']=='Revenue Model')['source_difference_notes']=['Website evidence describes franchise fees and agency commission-sharing mechanisms; consolidated corporate revenue mix is not disclosed.']
  profiles[tid]=p
+from add_website_growth_factors import enrich
 bundle={'as_of':'2026-11-29','status':'EXECUTED_REVIEWED_DEVELOPMENT_PIPELINE_NOT_VALIDATED_HOLDOUT','profiles':profiles,'matches':M,'forecasts':forecasts,'peer_guidance_sources':prototype['source_observations'],'peer_financial_observations':source_observations,'policy':{'target_source':'OWN_OFFICIAL_WEBSITE_ONLY','private_financials':'UNKNOWN_NOT_FABRICATED','general_weight':60,'industry_weight':40,'ranking_formula':'Observed similarity × (0.5 + 0.5 × min(1, weighted coverage /60))','website_growth_effect':'Base adjustment zero; unquantified signals affect scenario sensitivity only','validation':'Source attribution reviewed; numerical scores and growth model are not calibrated or backtested. This eight-company set was refined after errors, so is development data, not an untouched test.'}}
-save(O/'growthcurve_completed.json.gz',bundle);save(D/'growthcurve_completed.json.gz',bundle);save(D/'public_comp_sic.json.gz',S)
+save(O/'growthcurve_completed.json.gz',bundle);enrich(bundle)
+save(D/'growthcurve_completed.json.gz',bundle);save(D/'public_comp_sic.json.gz',S)
 def csvout(name,rows):
  with (O/name).open('w',newline='') as h:
   w=csv.DictWriter(h,fieldnames=list(dict.fromkeys(k for r in rows for k in r)));w.writeheader();w.writerows(rows)

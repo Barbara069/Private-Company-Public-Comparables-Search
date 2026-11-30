@@ -61,3 +61,21 @@ python code/test_growthcurve_completed.py
 ```
 
 The published bundle and CSVs preserve the displayed snapshot without new network requests. Public qualitative scores for this mode use primary business descriptions only; other automatically extracted regulatory/accounting/news paragraphs are withheld. Financial SEC data do not independently corroborate every qualitative facet. Industry display includes applicable diagnostic fields even when they carry no scoring weight. A later data refresh can alter numbers; original filing vintage is not claimed.
+
+## Website-specific growth factor alternatives — 30 November 2026
+
+The peer baseline is the weighted geometric mean of usable selected-peer annual growth factors. It is not an equal-weight top-ten mean, and selected candidates include adjacent business models rather than only direct competitors. Source-dated forward guidance is used where available; most missing forward years are historical extrapolations.
+
+An additional website-growth-factor panel now shows a separate analyst sensitivity. It preserves the original peer baseline. For forecast year h, delta_h=(initial percentage points /100)×2^(-(h−1)/2); adjusted growth=peer growth+delta_h. Compound adjusted annual growth to obtain revenue levels. These are percentage-point adjustments, not multiplicative percentages of peer growth.
+
+| Target | Initial optional adjustment | Evidence judgment |
+|---|---:|---|
+| TailorMed | +0.5pp | Expanded relief offering; timing, adoption and incremental paid demand unknown. Small opportunity sensitivity only. |
+| Mistplay | +0.5pp | Third-party distribution channel; audience reach does not establish conversion or revenue. Small opportunity sensitivity only. |
+| Brightway | 0pp | 2025 acquisition precedes baseline; do not double-count as future organic growth. |
+| Revecore | 0pp | 2025 growth is historical; client recoveries and automation are not target revenue. |
+| PlanHub, PureFacts, Duetto, Netchex | 0pp | Selected passages describe capabilities rather than a quantified incremental future revenue driver. |
+
+0.5pp and the two-year half-life are explicit analyst assumptions, not fitted effects or website-reported numbers. Undated signals cannot establish an event start date; application from 2027 is hypothetical. Positive signals may already be embedded in peers. The zero-adjustment peer baseline remains primary until a target-minus-peer operating bridge or restricted-input calibration supports another choice. Negative signals must receive symmetric review rather than only searching for upside. Stronger future estimates require event dates, net new paying demand, recognition schedules, baseline inclusion and source-backed units/prices.
+
+Download `website/data/GrowthCurve_Website_Growth_Factors.csv.gz` for every factor, exact source text, links and derivation. Run `python code/add_website_growth_factors.py` after rebuilding the bundle to refresh this CSV. No target financials or external target sources are introduced.
