@@ -12,3 +12,4 @@ jobs:
       - run: node --check code/website_app.js
       - run: node code/test_forecast_company_binding.js
       - run: python code/test_target_growth_forecasts.py
+      - run: python code/test_growthcurve_private_test.py
