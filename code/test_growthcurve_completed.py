@@ -37,6 +37,13 @@ class CompletedPrivatePipeline(unittest.TestCase):
     self.assertEqual([r['year'] for r in path],list(range(2026,2032)));self.assertEqual(path[0]['revenue_index'],100)
     for a,b in zip(path,path[1:]):self.assertAlmostEqual(a['revenue_index']*(1+b['growth']),b['revenue_index'])
    self.assertTrue(all(v is None for k,v in f['actual_valuation'].items() if k!='reason'))
+ def test_disclosure_review_is_bounded_and_not_a_financial_input(self):
+  for f in self.b['forecasts'].values():
+   a=f['revenue_disclosure_review']
+   self.assertEqual(a['annual_revenue_status'],'NOT_FOUND_IN_REVIEWED_OFFICIAL_PAGES')
+   self.assertIsNone(a['annual_revenue']);self.assertTrue(a['pages'])
+   self.assertTrue(all(s['url'] in a['pages'] for s in a['findings']))
+   self.assertTrue(all(x is None for x in f['allowed_inputs']['available_financials'].values()))
  def test_known_contamination_does_not_return(self):
   for p in self.b['profiles'].values():
    text=' '.join(e['text'] for e in p['evidence'].values())

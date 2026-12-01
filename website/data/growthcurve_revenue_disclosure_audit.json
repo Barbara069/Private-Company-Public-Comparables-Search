@@ -1,0 +1,295 @@
+{
+  "GC_TAILORMED": {
+    "pages": [
+      "https://www.tailormed.com/",
+      "https://www.tailormed.com/company"
+    ],
+    "findings": [
+      {
+        "url": "https://www.tailormed.com/",
+        "text": "$7.4 B in assistance secured to date.",
+        "interpretation": "Cumulative patient assistance, not TailorMed revenue.",
+        "source_type": "OFFICIAL_WEBSITE",
+        "document_date": "UNKNOWN",
+        "report_period": "UNKNOWN",
+        "retrieved_at": "2026-12-01T03:53:51.342331+00:00",
+        "record_locator": "Official website; reviewed excerpt",
+        "retrieval_method": "WEB_READER; current page read, publication vintage not independently archived"
+      },
+      {
+        "url": "https://www.tailormed.com/company",
+        "text": "Medication Success Platform",
+        "interpretation": "The timeline associates the platform with 2025. Expansion is historical; incremental future paid demand and price remain unknown.",
+        "source_type": "OFFICIAL_WEBSITE",
+        "document_date": "UNKNOWN",
+        "report_period": "2025",
+        "retrieved_at": "2026-12-01T03:53:51.342331+00:00",
+        "record_locator": "Our Story timeline",
+        "retrieval_method": "WEB_READER; current page read, publication vintage not independently archived"
+      }
+    ],
+    "checked_at": "2026-11-30",
+    "review_scope": "BOUNDED_OFFICIAL_PAGE_REVIEW_NOT_EXHAUSTIVE_SITE_ARCHIVE",
+    "annual_revenue_status": "NOT_FOUND_IN_REVIEWED_OFFICIAL_PAGES",
+    "annual_revenue": null,
+    "currency": null,
+    "fiscal_year": null,
+    "conclusion": "No dated company annual revenue amount located in the listed pages. This is not a claim that the company has never disclosed revenue.",
+    "excluded_inputs": "Third-party estimates, employee profiles, PE pages and news outside the target website are not admitted."
+  },
+  "GC_PLANHUB": {
+    "pages": [
+      "https://planhub.com/about/",
+      "https://planhub.com/resources/planhub-earns-1357-ranking-on-the-2026-inc-5000-celebrating-six-consecutive-years-among-americas-fastest-growing-private-companies/",
+      "https://planhub.com/resources/how-wildcat-more-than-doubled-revenue-by-improving-bid-coverage-processes-with-planhub/"
+    ],
+    "findings": [
+      {
+        "url": "https://planhub.com/about/",
+        "text": "2025 \u2014 PlanHub 2.0 expands the marketplace and its preconstruction workflows.",
+        "interpretation": "Dated product milestone, not revenue or incremental paying demand.",
+        "source_type": "OFFICIAL_WEBSITE",
+        "document_date": "UNKNOWN",
+        "report_period": "2025",
+        "retrieved_at": "2026-12-01T03:53:51.342331+00:00",
+        "record_locator": "PlanHub Milestones",
+        "retrieval_method": "WEB_READER; current page read, publication vintage not independently archived"
+      },
+      {
+        "url": "https://planhub.com/resources/planhub-earns-1357-ranking-on-the-2026-inc-5000-celebrating-six-consecutive-years-among-americas-fastest-growing-private-companies/",
+        "text": "With over 500,000+ construction professionals in the PlanHub network nationwide",
+        "interpretation": "Network members are not necessarily paying subscribers; this page does not provide annual revenue or an exact growth rate.",
+        "source_type": "OFFICIAL_WEBSITE",
+        "document_date": "UNKNOWN",
+        "report_period": "2026",
+        "retrieved_at": "2026-12-01T03:53:51.342331+00:00",
+        "record_locator": "About PlanHub",
+        "retrieval_method": "WEB_READER; current page read, publication vintage not independently archived"
+      },
+      {
+        "url": "https://planhub.com/resources/how-wildcat-more-than-doubled-revenue-by-improving-bid-coverage-processes-with-planhub/",
+        "text": "Now we\u2019ve leveled out around $10 million.",
+        "interpretation": "Wildcat customer revenue, not PlanHub revenue.",
+        "source_type": "OFFICIAL_WEBSITE",
+        "document_date": "UNKNOWN",
+        "report_period": "UNKNOWN",
+        "retrieved_at": "2026-12-01T03:53:51.342331+00:00",
+        "record_locator": "Wildcat customer testimonial",
+        "retrieval_method": "WEB_READER; current page read, publication vintage not independently archived"
+      }
+    ],
+    "checked_at": "2026-11-30",
+    "review_scope": "BOUNDED_OFFICIAL_PAGE_REVIEW_NOT_EXHAUSTIVE_SITE_ARCHIVE",
+    "annual_revenue_status": "NOT_FOUND_IN_REVIEWED_OFFICIAL_PAGES",
+    "annual_revenue": null,
+    "currency": null,
+    "fiscal_year": null,
+    "conclusion": "No dated company annual revenue amount located in the listed pages. This is not a claim that the company has never disclosed revenue.",
+    "excluded_inputs": "Third-party estimates, employee profiles, PE pages and news outside the target website are not admitted."
+  },
+  "GC_PUREFACTS": {
+    "pages": [
+      "https://purefacts.com/",
+      "https://purefacts.com/why-purefacts"
+    ],
+    "findings": [
+      {
+        "url": "https://purefacts.com/why-purefacts",
+        "text": "$3B+In fees calculated annually",
+        "interpretation": "Fees processed/calculated for clients, not fees earned by PureFacts. Assets under administration also are not company revenue.",
+        "source_type": "OFFICIAL_WEBSITE",
+        "document_date": "UNKNOWN",
+        "report_period": "UNKNOWN",
+        "retrieved_at": "2026-12-01T03:53:51.342331+00:00",
+        "record_locator": "Trusted by the world\u2019s leading financial organizations",
+        "retrieval_method": "WEB_READER; current page read, publication vintage not independently archived"
+      }
+    ],
+    "checked_at": "2026-11-30",
+    "review_scope": "BOUNDED_OFFICIAL_PAGE_REVIEW_NOT_EXHAUSTIVE_SITE_ARCHIVE",
+    "annual_revenue_status": "NOT_FOUND_IN_REVIEWED_OFFICIAL_PAGES",
+    "annual_revenue": null,
+    "currency": null,
+    "fiscal_year": null,
+    "conclusion": "No dated company annual revenue amount located in the listed pages. This is not a claim that the company has never disclosed revenue.",
+    "excluded_inputs": "Third-party estimates, employee profiles, PE pages and news outside the target website are not admitted."
+  },
+  "GC_DUETTO": {
+    "pages": [
+      "https://www.duettocloud.com/en-us/about"
+    ],
+    "findings": [
+      {
+        "url": "https://www.duettocloud.com/en-us/about",
+        "text": "Today, more than 20,000 properties use Duetto.",
+        "interpretation": "Property count does not establish paid units, pricing or Duetto revenue. Timeline identifies acquisitions, not organic future revenue.",
+        "source_type": "OFFICIAL_WEBSITE",
+        "document_date": "UNKNOWN",
+        "report_period": "UNKNOWN",
+        "retrieved_at": "2026-12-01T03:53:51.342331+00:00",
+        "record_locator": "How we got here",
+        "retrieval_method": "WEB_READER; current page read, publication vintage not independently archived"
+      }
+    ],
+    "checked_at": "2026-11-30",
+    "review_scope": "BOUNDED_OFFICIAL_PAGE_REVIEW_NOT_EXHAUSTIVE_SITE_ARCHIVE",
+    "annual_revenue_status": "NOT_FOUND_IN_REVIEWED_OFFICIAL_PAGES",
+    "annual_revenue": null,
+    "currency": null,
+    "fiscal_year": null,
+    "conclusion": "No dated company annual revenue amount located in the listed pages. This is not a claim that the company has never disclosed revenue.",
+    "excluded_inputs": "Third-party estimates, employee profiles, PE pages and news outside the target website are not admitted."
+  },
+  "GC_NETCHEX": {
+    "pages": [
+      "https://netchex.com/",
+      "https://netchex.com/about-us/",
+      "https://netchex.com/solutions/mesh/"
+    ],
+    "findings": [
+      {
+        "url": "https://netchex.com/about-us/",
+        "text": "7,500+ organizations run payroll and HR on Netchex",
+        "interpretation": "Customer/organization scale, not annual revenue or revenue per customer.",
+        "source_type": "OFFICIAL_WEBSITE",
+        "document_date": "UNKNOWN",
+        "report_period": "2026-11-01",
+        "retrieved_at": "2026-12-01T03:53:51.342331+00:00",
+        "record_locator": "Figures current as of November 1, 2026",
+        "retrieval_method": "WEB_READER; current page read, publication vintage not independently archived"
+      },
+      {
+        "url": "https://netchex.com/solutions/mesh/",
+        "text": "Early access \u00b7 Spring 2026",
+        "interpretation": "A dated product-rollout signal. Paid adoption, pricing, cannibalization and incremental revenue are unknown.",
+        "source_type": "OFFICIAL_WEBSITE",
+        "document_date": "UNKNOWN",
+        "report_period": "Spring 2026",
+        "retrieved_at": "2026-12-01T03:53:51.342331+00:00",
+        "record_locator": "Mesh landing page",
+        "retrieval_method": "WEB_READER; current page read, publication vintage not independently archived"
+      }
+    ],
+    "checked_at": "2026-11-30",
+    "review_scope": "BOUNDED_OFFICIAL_PAGE_REVIEW_NOT_EXHAUSTIVE_SITE_ARCHIVE",
+    "annual_revenue_status": "NOT_FOUND_IN_REVIEWED_OFFICIAL_PAGES",
+    "annual_revenue": null,
+    "currency": null,
+    "fiscal_year": null,
+    "conclusion": "No dated company annual revenue amount located in the listed pages. This is not a claim that the company has never disclosed revenue.",
+    "excluded_inputs": "Third-party estimates, employee profiles, PE pages and news outside the target website are not admitted."
+  },
+  "GC_REVECORE": {
+    "pages": [
+      "https://www.revecore.com/",
+      "https://www.revecore.com/insights/resources/revecore-record-breaking-2025-growth"
+    ],
+    "findings": [
+      {
+        "url": "https://www.revecore.com/insights/resources/revecore-record-breaking-2025-growth",
+        "text": "26% increase in new business",
+        "interpretation": "Company new-business momentum; denominator and recognized-revenue bridge are not provided. Not 26% company revenue growth.",
+        "source_type": "OFFICIAL_WEBSITE",
+        "document_date": "2026-01-27",
+        "report_period": "2025",
+        "retrieved_at": "2026-12-01T03:53:51.342331+00:00",
+        "record_locator": "Opening paragraph",
+        "retrieval_method": "WEB_READER; current page read, publication vintage not independently archived"
+      },
+      {
+        "url": "https://www.revecore.com/insights/resources/revecore-record-breaking-2025-growth",
+        "text": "24% of Revecore\u2019s existing clients increased the scope of their services.",
+        "interpretation": "Service expansion among clients is a growth signal, not a company revenue growth rate.",
+        "source_type": "OFFICIAL_WEBSITE",
+        "document_date": "2026-01-27",
+        "report_period": "2025",
+        "retrieved_at": "2026-12-01T03:53:51.342331+00:00",
+        "record_locator": "Revenue Cycle Management Growth in 2025",
+        "retrieval_method": "WEB_READER; current page read, publication vintage not independently archived"
+      },
+      {
+        "url": "https://www.revecore.com/",
+        "text": "$2.5 B+ Annual cash collections",
+        "interpretation": "Collections recovered for healthcare clients, not Revecore revenue.",
+        "source_type": "OFFICIAL_WEBSITE",
+        "document_date": "UNKNOWN",
+        "report_period": "UNKNOWN",
+        "retrieved_at": "2026-12-01T03:53:51.342331+00:00",
+        "record_locator": "Official website; reviewed excerpt",
+        "retrieval_method": "WEB_READER; current page read, publication vintage not independently archived"
+      }
+    ],
+    "checked_at": "2026-11-30",
+    "review_scope": "BOUNDED_OFFICIAL_PAGE_REVIEW_NOT_EXHAUSTIVE_SITE_ARCHIVE",
+    "annual_revenue_status": "NOT_FOUND_IN_REVIEWED_OFFICIAL_PAGES",
+    "annual_revenue": null,
+    "currency": null,
+    "fiscal_year": null,
+    "conclusion": "No dated company annual revenue amount located in the listed pages. This is not a claim that the company has never disclosed revenue.",
+    "excluded_inputs": "Third-party estimates, employee profiles, PE pages and news outside the target website are not admitted."
+  },
+  "GC_BRIGHTWAYINSURANCE": {
+    "pages": [
+      "https://www.brightway.com/franchise/about-us"
+    ],
+    "findings": [
+      {
+        "url": "https://www.brightway.com/franchise/about-us",
+        "text": "Annualized Written Premium",
+        "interpretation": "The displayed $1.7B+ is premium placed, not agency/franchisor revenue. Commission, royalty and service revenue are not quantified.",
+        "source_type": "OFFICIAL_WEBSITE",
+        "document_date": "UNKNOWN",
+        "report_period": "UNKNOWN",
+        "retrieved_at": "2026-12-01T03:53:51.342331+00:00",
+        "record_locator": "Brightway by the numbers",
+        "retrieval_method": "WEB_READER; current page read, publication vintage not independently archived"
+      }
+    ],
+    "checked_at": "2026-11-30",
+    "review_scope": "BOUNDED_OFFICIAL_PAGE_REVIEW_NOT_EXHAUSTIVE_SITE_ARCHIVE",
+    "annual_revenue_status": "NOT_FOUND_IN_REVIEWED_OFFICIAL_PAGES",
+    "annual_revenue": null,
+    "currency": null,
+    "fiscal_year": null,
+    "conclusion": "No dated company annual revenue amount located in the listed pages. This is not a claim that the company has never disclosed revenue.",
+    "excluded_inputs": "Third-party estimates, employee profiles, PE pages and news outside the target website are not admitted."
+  },
+  "GC_MISTPLAY": {
+    "pages": [
+      "https://business.mistplay.com/resources/announcing-mistplay-audience-network",
+      "https://business.mistplay.com/resources/pollflow-loyaltyplay-case-study"
+    ],
+    "findings": [
+      {
+        "url": "https://business.mistplay.com/resources/announcing-mistplay-audience-network",
+        "text": "extending advertiser campaign reach to an additional 40M+ MAU",
+        "interpretation": "Dated channel expansion. Reach is not incremental paying users, recognized revenue or organic growth; acquisitions also contribute.",
+        "source_type": "OFFICIAL_WEBSITE",
+        "document_date": "2026-05-13",
+        "report_period": "2026",
+        "retrieved_at": "2026-12-01T03:53:51.342331+00:00",
+        "record_locator": "Audience Network announcement",
+        "retrieval_method": "WEB_READER; current page read, publication vintage not independently archived"
+      },
+      {
+        "url": "https://business.mistplay.com/resources/pollflow-loyaltyplay-case-study",
+        "text": "+100% revenue growth",
+        "interpretation": "PollFlow customer outcome, not Mistplay revenue growth.",
+        "source_type": "OFFICIAL_WEBSITE",
+        "document_date": "2025-01-16",
+        "report_period": "Q4 2024",
+        "retrieved_at": "2026-12-01T03:53:51.342331+00:00",
+        "record_locator": "The results",
+        "retrieval_method": "WEB_READER; current page read, publication vintage not independently archived"
+      }
+    ],
+    "checked_at": "2026-11-30",
+    "review_scope": "BOUNDED_OFFICIAL_PAGE_REVIEW_NOT_EXHAUSTIVE_SITE_ARCHIVE",
+    "annual_revenue_status": "NOT_FOUND_IN_REVIEWED_OFFICIAL_PAGES",
+    "annual_revenue": null,
+    "currency": null,
+    "fiscal_year": null,
+    "conclusion": "No dated company annual revenue amount located in the listed pages. This is not a claim that the company has never disclosed revenue.",
+    "excluded_inputs": "Third-party estimates, employee profiles, PE pages and news outside the target website are not admitted."
+  }
+}
